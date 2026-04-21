@@ -1,37 +1,15 @@
 import warnings
 warnings.filterwarnings("ignore")
-warnings.simplefilter(action='error', category=FutureWarning)
-warnings.simplefilter(action='ignore', category=FutureWarning)
 
-# Just disables the warning, doesn't take advantage of AVX/FMA to run faster
 import os
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
-import cv2
-import numpy as np
-from keras.models import load_model
-from keras.optimizers import Adam, SGD
-from datetime import date,datetime
-#from datetime import datetime
-from tensorflow.python.keras import backend as K
-from tensorflow.python.keras import layers
-from keras.models import load_model
+
 import tensorflow as tf
-from keras.models import Input, Model
-from keras.models import model_from_json
-#from keras.optimizers import SGD, Adam
-from keras.layers import Dense, Flatten, Conv3D, MaxPooling3D, Dropout, Multiply,Add,Concatenate
-from keras.layers.core import Lambda
-from keras.optimizers import SGD, Adam
-import cv2
-import numpy as np
-import os
-#from moviepy.editor import *
-
-import warnings
-
-from termcolor import colored
-
-warnings.filterwarnings("ignore")
+from tensorflow.keras.models import Model
+from tensorflow.keras.layers import (
+    Input, Dense, Flatten, Conv3D, MaxPooling3D,
+    Multiply, Add, Lambda,
+)
 
 class ShopliftingNet:
 
